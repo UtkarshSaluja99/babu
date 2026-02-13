@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Babu ❤️</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&family=Caveat:wght@700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --blush: #FFF5F5;
+            --pink: #FFB7C5;
+            --dark-pink: #f06292;
+            --chocolate: #5D4037;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--blush);
+            color: var(--chocolate);
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Animation */
+        .heart-bg {
+            position: absolute;
+            top: -10%;
+            color: var(--pink);
+            font-size: 1.5rem;
+            user-select: none;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(240, 98, 146, 0.15);
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.8s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--dark-pink);
+            margin: 10px 0;
+        }
+
+        /* Photo Layout */
+        .polaroid-frame {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transform: rotate(-3deg);
+            margin: 20px auto;
+            border: 1px solid #eee;
+            width: 220px;
+        }
+
+        .polaroid-frame img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .polaroid-cap {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+
+        .love-text {
+            line-height: 1.7;
+            font-size: 1.1rem;
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .love-text b {
+            color: var(--dark-pink);
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .btn-next {
+            background: var(--dark-pink);
+            color: white;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        .btn-yes {
+            background: var(--dark-pink);
+            color: white;
+            font-size: 1.2rem;
+            z-index: 100;
+        }
+
+        .btn-no {
+            background: var(--chocolate);
+            color: white;
+            position: absolute;
+            left: 60%;
+            transition: 0.1s !important;
+        }
+
+        .ticket {
+            background: var(--blush);
+            border: 2px dashed var(--pink);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="page active" id="p1">
+            <h1>Hi Babu...</h1>
+            <div class="polaroid-frame">
+                <img src="ourpic.JPG" alt="Our Memories">
+                <div class="polaroid-cap">I have a question...</div>
+            </div>
+            <button class="btn-next" onclick="nextPage('p2')">Click to Open</button>
+        </div>
+
+        <div class="page" id="p2">
+            <h1>Why You?</h1>
+            <div class="love-text">
+                Babu, you are the <b>sweetest and most caring</b> person I know. Your <b>smart</b> mind and <b>limitless
+                    potential</b> inspire me.
+                <br><br>
+                You have such a <b>good heart</b> and you've taught me to be a <b>nicer person</b>. I love how deeply
+                you care, and I always wish the best for you.
+            </div>
+            <button class="btn-next" onclick="nextPage('p3')">One more thing...</button>
+        </div>
+
+        <div class="page" id="p3">
+            <h1 id="questionTitle">Will you be my Valentine?</h1>
+            <div class="btn-row" id="finalButtons">
+                <button class="btn-yes" id="yesBtn" onclick="celebrate()">YES!</button>
+                <button class="btn-no" id="noBtn" onmouseover="dodge()">No</button>
+            </div>
+
+            <div id="itinerary" class="ticket">
+                <h2 style="font-family: 'Great Vibes'; margin:0;">It's a Date! 🌹</h2>
+                <hr style="border: 0.5px solid var(--pink)">
+                <p><b>When:</b> Feb 15th</p>
+                <p><b>Time:</b> 3:00 PM Sharp</p>
+                <p>Wear something you feel pretty in!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Floating Hearts Background
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+
+        function nextPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        let noScale = 1;
+        function dodge() {
+            const noBtn = document.getElementById('noBtn');
+            // Move within bounds
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 50);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+
+            // Shrink the button
+            noScale -= 0.15;
+            if (noScale < 0.2) noScale = 0; // Make it vanish if she's too persistent!
+            noBtn.style.transform = `scale(${noScale})`;
+        }
+
+        function celebrate() {
+            confetti({
+                particleCount: 200, spread: 90, origin: { y: 0.6 },
+                colors: ['#FFB7C5', '#f06292', '#5D4037']
+            });
+            document.getElementById('questionTitle').innerHTML = "I Love You, Babu! ❤️";
+            document.getElementById('finalButtons').style.display = 'none';
+            document.getElementById('itinerary').style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>
